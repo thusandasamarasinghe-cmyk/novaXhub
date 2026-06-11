@@ -1,5 +1,5 @@
 <script>
- 
+    // ඔබේ අලුත් සුපර්බේස් විස්තර දෙක මේ උඩුකොමා (" ") ඇතුළට අනිවාර්යයෙන්ම දාන්න
     const MY_SUPABASE_URL = "https://zlzyaalphijlhuxwtyck.supabase.co";
     const MY_SUPABASE_KEY = "sb_publishable_hp08muHcN9DeTD2fT8LKbA_2fWvmaL6";
 </script>
@@ -79,7 +79,7 @@
             <div class="form-box">
                 <h2>ඇණවුම තහවුරු කිරීම</h2>
                 <div id="itemSummary" style="font-size: 1.2em; margin-bottom: 15px; color: #ffaa00;">
-                    කරුණාකර ප්‍රධාන පිටුවෙන් bhāණ්ඩයක් තෝරා 'Buy Now' ඔබන්න.
+                    කරුණාකර ප්‍රධාන පිටුවෙන් භාණ්ඩයක් තෝරා 'Buy Now' ඔබන්න.
                 </div>
                 
                 <div class="payment-details">
@@ -102,7 +102,7 @@
                 <input type="number" id="prodPrice" placeholder="මිල (LKR)">
                 <label style="display:block; text-align:left; margin-top:10px; color:#aaa;">භාණ්ඩයේ ඡායාරූපය තෝරන්න:</label>
                 <input type="file" id="prodImageFile" accept="image/*">
-                <button class="btn" onclick="saveProduct()">භාණ්ඩය සුරකින්න (Save Product)</button>
+                <button class="btn" onclick="saveProduct()">භාණ්ඩය සුරකින්ന (Save Product)</button>
                 <p id="adminStatus" style="text-align:center; font-weight:bold;"></p>
             </div>
         </div>
@@ -185,8 +185,15 @@
         // Database එකෙන් භාණ්ඩ ලබාගෙන පෙන්වීම
         async function loadProducts() {
             try {
-                // created_at මඟින් අලුත්ම භාණ්ඩ මුලින්ම පෙන්වන ලෙස සකස් කර ඇත
-                const { data: products } = await client.from('products').select('*').order('created_at', { ascending: false });
+                // කිසිදු බ්ලොක් වීමක් නැතිව සරලවම සියලුම දත්ත ලබා ගැනීම
+                const { data: products, error } = await client.from('products').select('*');
+                
+                if (error) {
+                    console.error("Supabase Error:", error);
+                    alert("Supabase වෙතින් දත්ත කියවීමට නොහැක: " + error.message);
+                    return;
+                }
+
                 const grid = document.getElementById("productGrid");
                 grid.innerHTML = "";
                 
@@ -194,17 +201,20 @@
                     products.forEach(function(prod) {
                         grid.innerHTML += `
                             <div class="product-card">
-                                <img src="${prod.image_url}" alt="${prod.name}">
-                                <h3>${prod.name}</h3>
-                                <p class="price">LKR ${prod.price}</p>
-                                <button class="btn" onclick="buyNow(${prod.id}, '${prod.name}', ${prod.price})">Buy Now</button>
+                                <img src="${prod.image_url || ''}" alt="${prod.name || 'No Name'}">
+                                <h3>${prod.name || 'No Name'}</h3>
+                                <p class="price">LKR ${prod.price || 0}</p>
+                                <button class="btn" onclick="buyNow(${prod.id}, '${prod.name || ''}', ${prod.price || 0})">Buy Now</button>
                             </div>
                         `;
                     });
                 } else {
                     grid.innerHTML = "<p style='text-align:center; width:100%;'>තවමත් නිෂ්පාදන ඇතුළත් කර නැත. Admin Panel එකෙන් ඇතුළත් කරන්න.</p>";
                 }
-            } catch (e) { console.log(e); }
+            } catch (e) { 
+                console.log(e); 
+                alert("පිටුවේ දෝෂයක් ඇත: " + e.message);
+            }
         }
 
         // Buy Now ක්ලික් කළ විට Checkout පිටුවට විස්තර යැවීම
@@ -271,43 +281,4 @@
                     const file = fileInput.files[0];
                     const fileName = "product_" + Date.now() + "." + file.name.split('.').pop();
                     
-                    const { error: upErr } = await client.storage.from('products').upload(fileName, file);
-                    if(upErr) throw upErr;
-
-                    const { data: urlData } = client.storage.from('products').getPublicUrl(fileName);
-                    imageUrl = urlData.publicUrl;
-                } else if(!id) {
-                    status.innerText = "";
-                    return alert("අලුත් භාණ්ඩයක් සඳහා ඡායාරූපයක් අනිවාර්යයි.");
-                }
-
-                let error = null;
-                if(id) {
-                    const upData = { name, price };
-                    if(imageUrl) upData.image_url = imageUrl;
-                    const { error: err } = await client.from('products').update(upData).eq('id', id);
-                    error = err;
-                } else {
-                    const { error: err } = await client.from('products').insert([{ name, price, image_url: imageUrl }]);
-                    error = err;
-                }
-
-                if(!error) {
-                    alert("භාණ්ඩය සාර්ථකව සුරකින ලදී!");
-                    document.getElementById("prodId").value = "";
-                    document.getElementById("prodName").value = "";
-                    document.getElementById("prodPrice").value = "";
-                    fileInput.value = "";
-                    
-                    // දත්ත සේව් වූ වහාම පිටුව ස්වයංක්‍රීයව අලුත් වී ප්‍රධාන පිටුවට යයි
-                    location.reload();
-                } else { throw error; }
-
-            } catch (err) {
-                status.style.color = "#ff0000";
-                status.innerText = "අසාර්ථකයි: " + err.message;
-            }
-        }
-    </script>
-</body>
-</html>
+                    const { error: upErr } = await client.storage.from('products').upload(fileName
