@@ -1,0 +1,303 @@
+<script>
+    // ඔබේ අලුත් සුපර්බේස් විස්තර දෙක මේ උඩුකොමා (" ") ඇතුළට අනිවාර්යයෙන්ම දාන්න
+    const MY_SUPABASE_URL = "https://zlzyaalphijlhuxwtyck.supabase.co";
+    const MY_SUPABASE_KEY = "sb_publishable_hp08muHcN9DeTD2fT8LKbA_2fWvmaL6";
+</script>
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova X Modifications - All in One</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        :root { --bg-color: #0d0d0d; --main-red: #ff0000; --text-color: #ffffff; --card-bg: #1a1a1a; }
+        body { background-color: var(--bg-color); color: var(--text-color); font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+        
+        /* Navigation Bar */
+        nav { background: #111; padding: 15px; display: flex; justify-content: center; gap: 15px; border-bottom: 2px solid var(--main-red); }
+        nav button { background: #222; color: #fff; border: 1px solid #444; padding: 10px 20px; cursor: pointer; font-weight: bold; border-radius: 4px; }
+        nav button.active { background: var(--main-red); border-color: var(--main-red); }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        
+        @keyframes glow {
+            0% { text-shadow: 0 0 5px #ff0000; transform: scale(1); }
+            50% { text-shadow: 0 0 20px #ff3333; transform: scale(1.02); }
+            100% { text-shadow: 0 0 5px #ff0000; transform: scale(1); }
+        }
+        header h1 { color: var(--main-red); text-align: center; font-size: 3em; animation: glow 3s infinite ease-in-out; margin-bottom: 10px; }
+        
+        .page { display: none; }
+        .page.active { display: block; }
+
+        .auth-box, .form-box { background: var(--card-bg); padding: 25px; border-radius: 8px; border: 1px solid var(--main-red); max-width: 500px; margin: 0 auto 30px auto; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .product-card { background: #1a1a1a; padding: 20px; border-radius: 8px; text-align: center; border: 1px solid #333; }
+        .product-card img { max-width: 100%; height: 220px; object-fit: cover; border-radius: 6px; background: #222; }
+        .price { color: var(--main-red); font-size: 1.4em; font-weight: bold; margin: 10px 0; }
+        
+        input, button, select { width: 100%; padding: 12px; margin: 10px 0; border-radius: 4px; box-sizing: border-box; font-size: 1em; }
+        input, select { background: #262626; border: 1px solid #444; color: #fff; }
+        .btn { background-color: var(--main-red); color: white; border: none; font-weight: bold; cursor: pointer; text-transform: uppercase; }
+        .btn:hover { background-color: #cc0000; }
+        .user-info { color: #00ff00; text-align: center; font-weight: bold; font-size: 1.2em; margin-bottom: 20px; }
+        
+        .payment-details { background: #222; padding: 15px; border-left: 5px solid var(--main-red); margin: 15px 0; text-align: left; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <button id="tab-shop" class="active" onclick="switchPage('shop')">Shop (ප්‍රධාන පිටුව)</button>
+        <button id="tab-checkout" onclick="switchPage('checkout')">Cart / Checkout</button>
+        <button id="tab-admin" onclick="switchPage('admin')">Admin Panel (පරිපාලක)</button>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>Nova X Modifications</h1>
+        </header>
+
+        <p class="user-info" id="userInfo"></p>
+
+        <div id="page-shop" class="page active">
+            <div class="auth-box" id="authBox">
+                <h2>පාරිභෝගික ලියාපදිංචිය / ඇතුළු වීම</h2>
+                <input type="text" id="regName" placeholder="ඔබේ නම (ලියාපදිංචි වීමට පමණක්)">
+                <input type="text" id="regWhatsapp" placeholder="WhatsApp අංකය">
+                <input type="password" id="regPassword" placeholder="මුරපදය">
+                <button class="btn" onclick="handleAuth()">ඇතුළු වන්න / ලියාපදිංචි වන්න</button>
+            </div>
+
+            <h2>අපගේ නිෂ්පාදන</h2>
+            <div class="product-grid" id="productGrid"></div>
+        </div>
+
+        <div id="page-checkout" class="page">
+            <div class="form-box">
+                <h2>ඇණවුම තහවුරු කිරීම</h2>
+                <div id="itemSummary" style="font-size: 1.2em; margin-bottom: 15px; color: #ffaa00;">
+                    කරුණාකර ප්‍රධාන පිටුවෙන් භාණ්ඩයක් තෝරා 'Buy Now' ඔබන්න.
+                </div>
+                
+                <div class="payment-details">
+                    <h3>ගෙවීම් ක්‍රමවේදය:</h3>
+                    <p><strong>eZ Cash අංකය:</strong> 07XXXXXXX</p>
+                    <p><strong>දුරකථන අංකය:</strong> 07XXXXXXX</p>
+                    <p style="color: var(--main-red);">කරුණාකර ඉහත අංකයට මුදල් ගෙවා, එහි රිසිට්පත (Receipt Image) මෙතැනට Upload කරන්න.</p>
+                </div>
+
+                <input type="file" id="receiptFile" accept="image/*">
+                <button class="btn" id="btnSubmitOrder" onclick="submitOrder()" disabled>ඇණවුම ඉදිරිපත් කරන්න</button>
+            </div>
+        </div>
+
+        <div id="page-admin" class="page">
+            <div class="form-box">
+                <h2>භාණ්ඩ ඇතුළත් කිරීම සහ වෙනස් කිරීම</h2>
+                <input type="number" id="prodId" placeholder="භාණ්ඩයේ ID එක (Update කිරීමට පමණි)">
+                <input type="text" id="prodName" placeholder="භාණ්ඩයේ නම">
+                <input type="number" id="prodPrice" placeholder="මිල (LKR)">
+                <label style="display:block; text-align:left; margin-top:10px; color:#aaa;">භාණ්ඩයේ ඡායාරූපය තෝරන්න:</label>
+                <input type="file" id="prodImageFile" accept="image/*">
+                <button class="btn" onclick="saveProduct()">භාණ්ඩය සුරකින්න (Save Product)</button>
+                <p id="adminStatus" style="text-align:center; font-weight:bold;"></p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Supabase Client එක සෑදීම
+        const client = window.supabase.createClient(MY_SUPABASE_URL, MY_SUPABASE_KEY);
+        
+        let selectedProductId = null; // මිලදී ගැනීමට තෝරාගත් භාණ්ඩයේ ID එක
+
+        window.onload = function() {
+            checkUser();
+            loadProducts();
+        };
+
+        // පිටු අතර මාරු වන Function එක
+        function switchPage(pageName) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById('page-' + pageName).classList.add('active');
+            document.getElementById('tab-' + pageName).classList.add('active');
+        }
+
+        // පරිශීලකයා ලොග් වී ඇත්දැයි බැලීම
+        function checkUser() {
+            const userId = localStorage.getItem("userId");
+            const userName = localStorage.getItem("userName");
+            if(userId) {
+                document.getElementById("authBox").style.display = "none";
+                document.getElementById("userInfo").innerText = "ආයුබෝවන් " + userName + "! ඔබ සාර්ථකව සම්බන්ධ වී ඇත.";
+            }
+        }
+
+        // Login සහ Register ක්‍රියාවලිය
+        async function handleAuth() {
+            const name = document.getElementById("regName").value;
+            const whatsapp = document.getElementById("regWhatsapp").value;
+            const password = document.getElementById("regPassword").value;
+
+            if(!whatsapp || !password) return alert("කරුණාකර WhatsApp අංකය සහ මුරපදය ඇතුළත් කරන්න.");
+
+            try {
+                const { data: users } = await client.from('users').select('*').eq('whatsapp', whatsapp);
+                
+                if (users && users.length > 0) {
+                    if(users[0].password === password) {
+                        localStorage.setItem("userId", users[0].id);
+                        localStorage.setItem("userName", users[0].name);
+                        alert("සාර්ථකව ලොග් වුණා!");
+                        location.reload();
+                    } else {
+                        alert("වැරදි මුරපදයක්!");
+                    }
+                } else {
+                    if(!name) return alert("අලුත් ගිණුමක් සෑදීමට නම ඇතුළත් කරන්න.");
+                    const { data: newUser } = await client.from('users').insert([{ name, whatsapp, password }]).select();
+                    if(newUser && newUser.length > 0) {
+                        localStorage.setItem("userId", newUser[0].id);
+                        localStorage.setItem("userName", newUser[0].name);
+                        alert("ලියාපදිංචිය සාර්ථකයි!");
+                        location.reload();
+                    }
+                }
+            } catch (err) {
+                alert("දෝෂයක්: " + err.message);
+            }
+        }
+
+        // Database එකෙන් භාණ්ඩ ලබාගෙන පෙන්වීම
+        async function loadProducts() {
+            try {
+                const { data: products } = await client.from('products').select('*').order('id', { ascending: false });
+                const grid = document.getElementById("productGrid");
+                grid.innerHTML = "";
+                
+                if(products && products.length > 0) {
+                    products.forEach(function(prod) {
+                        grid.innerHTML += `
+                            <div class="product-card">
+                                <img src="${prod.image_url}" alt="${prod.name}">
+                                <h3>${prod.name}</h3>
+                                <p class="price">LKR ${prod.price}</p>
+                                <button class="btn" onclick="buyNow(${prod.id}, '${prod.name}', ${prod.price})">Buy Now</button>
+                            </div>
+                        `;
+                    });
+                } else {
+                    grid.innerHTML = "<p style='text-align:center; width:100%;'>තවමත් නිෂ්පාදන ඇතුළත් කර නැත. Admin Panel එකෙන් ඇතුළත් කරන්න.</p>";
+                }
+            } catch (e) { console.log(e); }
+        }
+
+        // Buy Now ක්ලික් කළ විට Checkout පිටුවට විස්තර යැවීම
+        function buyNow(id, name, price) {
+            if(!localStorage.getItem("userId")) {
+                alert("භාණ්ඩයක් මිලදී ගැනීමට පෙර කරුණාකර ලොග් වන්න!");
+                return;
+            }
+            selectedProductId = id;
+            document.getElementById("itemSummary").innerHTML = "තෝරාගත් භාණ්ඩය: <b>" + name + "</b><br>මිල: <b>LKR " + price + "</b>";
+            document.getElementById("btnSubmitOrder").disabled = false;
+            switchPage('checkout');
+        }
+
+        // ඇණවුම සහ රිසිට්පත ඉදිරිපත් කිරීම (Checkout)
+        async function submitOrder() {
+            const fileInput = document.getElementById("receiptFile");
+            const userId = localStorage.getItem("userId");
+
+            if(fileInput.files.length === 0) return alert("කරුණාකර රිසිට්පත් ඡායාරූපය තෝරන්න.");
+            
+            try {
+                const file = fileInput.files[0];
+                const fileName = "receipt_" + Date.now() + "." + file.name.split('.').pop();
+                
+                // 1. Storage එකට රිසිට්පත Upload කිරීම
+                const { data: upData, error: upErr } = await client.storage.from('receipts').upload(fileName, file);
+                if(upErr) throw upErr;
+
+                const { data: urlData } = client.storage.from('receipts').getPublicUrl(fileName);
+                const receiptUrl = urlData.publicUrl;
+
+                // 2. Orders Table එකට දත්ත ඇතුළත් කිරීම
+                const { error: ordErr } = await client.from('orders').insert([
+                    { user_id: userId, product_id: selectedProductId, receipt_url: receiptUrl }
+                ]);
+
+                if(!ordErr) {
+                    alert("ඔබේ ඇණවුම සාර්ථකව ඉදිරිපත් කළා! අපි ඉක්මනින් සම්බන්ධ වන්නෙමු.");
+                    fileInput.value = "";
+                    switchPage('shop');
+                } else { throw ordErr; }
+
+            } catch (err) { alert("ඇණවුම අසාර්ථකයි: " + err.message); }
+        }
+
+        // Admin Panel: අලුත් භාණ්ඩ ඇතුළත් කිරීම (Image Upload සමඟ)
+        async function saveProduct() {
+            const id = document.getElementById("prodId").value;
+            const name = document.getElementById("prodName").value;
+            const price = document.getElementById("prodPrice").value;
+            const fileInput = document.getElementById("prodImageFile");
+            const status = document.getElementById("adminStatus");
+
+            if(!name || !price) return alert("නම සහ මිල ඇතුළත් කරන්න.");
+            
+            status.style.color = "#ffaa00";
+            status.innerText = "ඡායාරූපය උඩුගත වෙමින් පවතී...";
+
+            let imageUrl = "";
+
+            try {
+                if(fileInput.files.length > 0) {
+                    const file = fileInput.files[0];
+                    const fileName = "product_" + Date.now() + "." + file.name.split('.').pop();
+                    
+                    const { error: upErr } = await client.storage.from('products').upload(fileName, file);
+                    if(upErr) throw upErr;
+
+                    const { data: urlData } = client.storage.from('products').getPublicUrl(fileName);
+                    imageUrl = urlData.publicUrl;
+                } else if(!id) {
+                    status.innerText = "";
+                    return alert("අලුත් භාණ්ඩයක් සඳහා ඡායාරූපයක් අනිවාර්යයි.");
+                }
+
+                let error = null;
+                if(id) {
+                    const upData = { name, price };
+                    if(imageUrl) upData.image_url = imageUrl;
+                    const { error: err } = await client.from('products').update(upData).eq('id', id);
+                    error = err;
+                } else {
+                    const { error: err } = await client.from('products').insert([{ name, price, image_url: imageUrl }]);
+                    error = err;
+                }
+
+                if(!error) {
+                    status.style.color = "#00ff00";
+                    status.innerText = "භාණ්ඩය සාර්ථකව සුරකින ලදී!";
+                    loadProducts();
+                    document.getElementById("prodId").value = "";
+                    document.getElementById("prodName").value = "";
+                    document.getElementById("prodPrice").value = "";
+                    fileInput.value = "";
+                } else { throw error; }
+
+            } catch (err) {
+                status.style.color = "#ff0000";
+                status.innerText = "අසාර්ථකයි: " + err.message;
+            }
+        }
+    </script>
+</body>
+</html>
