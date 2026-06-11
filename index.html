@@ -1,5 +1,5 @@
 <script>
-    // ඔබේ අලුත් සුපර්බේස් විස්තර දෙක මේ උඩුකොමා (" ") ඇතුළට අනිවාර්යයෙන්ම දාන්න
+ 
     const MY_SUPABASE_URL = "https://zlzyaalphijlhuxwtyck.supabase.co";
     const MY_SUPABASE_KEY = "sb_publishable_hp08muHcN9DeTD2fT8LKbA_2fWvmaL6";
 </script>
@@ -79,7 +79,7 @@
             <div class="form-box">
                 <h2>ඇණවුම තහවුරු කිරීම</h2>
                 <div id="itemSummary" style="font-size: 1.2em; margin-bottom: 15px; color: #ffaa00;">
-                    කරුණාකර ප්‍රධාන පිටුවෙන් භාණ්ඩයක් තෝරා 'Buy Now' ඔබන්න.
+                    කරුණාකර ප්‍රධාන පිටුවෙන් bhāණ්ඩයක් තෝරා 'Buy Now' ඔබන්න.
                 </div>
                 
                 <div class="payment-details">
@@ -124,7 +124,7 @@
         function switchPage(pageName) {
             if (pageName === 'admin') {
                 const password = prompt("පරිපාලක මුරපදය (Admin Password) ඇතුළත් කරන්න:");
-                if (password !== "nova") {
+                if (password !== "nova2024") {
                     alert("වැරදි මුරපදයක්! ඔබට ඇඩ්මින් පැනලයට ඇතුළු විය නොහැක.");
                     return; // වෙනස් වීම නවත්වයි
                 }
@@ -185,7 +185,8 @@
         // Database එකෙන් භාණ්ඩ ලබාගෙන පෙන්වීම
         async function loadProducts() {
             try {
-                const { data: products } = await client.from('products').select('*').order('id', { ascending: false });
+                // created_at මඟින් අලුත්ම භාණ්ඩ මුලින්ම පෙන්වන ලෙස සකස් කර ඇත
+                const { data: products } = await client.from('products').select('*').order('created_at', { ascending: false });
                 const grid = document.getElementById("productGrid");
                 grid.innerHTML = "";
                 
@@ -218,7 +219,7 @@
             switchPage('checkout');
         }
 
-        // ඇණවුම සහ ਰිਸිට්පත ඉදිරිපත් කිරීම (Checkout)
+        // ඇණවුම සහ රිසිට්පත ඉදිරිපත් කිරීම (Checkout)
         async function submitOrder() {
             const fileInput = document.getElementById("receiptFile");
             const userId = localStorage.getItem("userId");
@@ -292,13 +293,14 @@
                 }
 
                 if(!error) {
-                    status.style.color = "#00ff00";
-                    status.innerText = "භාණ්ඩය සාර්ථකව සුරකින ලදී!";
-                    loadProducts();
+                    alert("භාණ්ඩය සාර්ථකව සුරකින ලදී!");
                     document.getElementById("prodId").value = "";
                     document.getElementById("prodName").value = "";
                     document.getElementById("prodPrice").value = "";
                     fileInput.value = "";
+                    
+                    // දත්ත සේව් වූ වහාම පිටුව ස්වයංක්‍රීයව අලුත් වී ප්‍රධාන පිටුවට යයි
+                    location.reload();
                 } else { throw error; }
 
             } catch (err) {
