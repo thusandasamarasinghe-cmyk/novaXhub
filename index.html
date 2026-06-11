@@ -84,8 +84,8 @@
                 
                 <div class="payment-details">
                     <h3>ගෙවීම් ක්‍රමවේදය:</h3>
-                    <p><strong>eZ Cash අංකය:</strong> 07XXXXXXX</p>
-                    <p><strong>දුරකථන අංකය:</strong> 07XXXXXXX</p>
+                    <p><strong>eZ Cash අංකය:</strong> 0765293547</p>
+                    <p><strong>Bank number:</strong> 8357564</p>
                     <p style="color: var(--main-red);">කරුණාකර ඉහත අංකයට මුදල් ගෙවා, එහි රිසිට්පත (Receipt Image) මෙතැනට Upload කරන්න.</p>
                 </div>
 
@@ -120,8 +120,16 @@
             loadProducts();
         };
 
-        // පිටු අතර මාරු වන Function එක
+        // පිටු අතර මාරු වන Function එක (Admin Password ආරක්ෂාව සමඟ)
         function switchPage(pageName) {
+            if (pageName === 'admin') {
+                const password = prompt("පරිපාලක මුරපදය (Admin Password) ඇතුළත් කරන්න:");
+                if (password !== "nova") {
+                    alert("වැරදි මුරපදයක්! ඔබට ඇඩ්මින් පැනලයට ඇතුළු විය නොහැක.");
+                    return; // වෙනස් වීම නවත්වයි
+                }
+            }
+
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
             
@@ -210,7 +218,7 @@
             switchPage('checkout');
         }
 
-        // ඇණවුම සහ රිසිට්පත ඉදිරිපත් කිරීම (Checkout)
+        // ඇණවුම සහ ਰිਸිට්පත ඉදිරිපත් කිරීම (Checkout)
         async function submitOrder() {
             const fileInput = document.getElementById("receiptFile");
             const userId = localStorage.getItem("userId");
